@@ -1,0 +1,134 @@
+/* Importando uma fonte estilo Game para o placar */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Cor da terra que preenche qualquer sobra branca abaixo do jogo */
+    background-color: #e38345; 
+    margin: 0;
+}
+
+.game-board {
+    width: 100%;
+    height: 500px; /* Altura do céu */
+    background: linear-gradient(#87CEEB, #E0F6FF);
+    position: relative;
+    overflow: hidden;
+}
+
+/* O CHÃO (GRAMA + TERRA) */
+.floor {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60px; /* Altura da base */
+    background: #e38345; /* Cor da terra */
+    border-top: 10px solid #73bf2e; /* Grama verde grossa */
+    z-index: 5;
+    box-shadow: inset 0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* PLACAR ESTILIZADO */
+.score {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-family: 'Press+Start+2P', cursive, Arial;
+    font-size: 20px;
+    color: #333;
+    z-index: 20;
+}
+
+/* NUVENS (PARALLAX) */
+.clouds {
+    position: absolute;
+    width: 400px;
+    opacity: 0.7;
+}
+
+.cloud-1 { top: 50px; animation: clouds-animation 20s infinite linear; }
+.cloud-2 { top: 130px; width: 250px; opacity: 0.4; animation: clouds-animation 12s infinite linear; }
+.cloud-3 { top: 90px; width: 300px; animation: clouds-animation 30s infinite linear; animation-delay: 5s; }
+
+/* PERSONAGENS E OBSTÁCULOS */
+.pipe {
+    position: absolute;
+    bottom: 60px; /* Alinhado em cima da grama (mesma altura do .floor) */
+    width: 80px;
+    right: -80px;
+    animation: pipe-animation 1.5s infinite linear;
+}
+
+.mario {
+    width: 150px;
+    position: absolute;
+    bottom: 60px; /* Alinhado em cima da grama */
+    z-index: 10;
+}
+
+/* TELA DE GAME OVER */
+.game-over-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: none;
+    z-index: 30;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 40px;
+    border-radius: 20px;
+    border: 4px solid #fff;
+}
+
+.game-over-screen h1 {
+    font-family: 'Press Start 2P', cursive;
+    color: #ff0000;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.game-over-screen button {
+    padding: 15px 30px;
+    font-family: 'Press Start 2P', cursive;
+    background: #73bf2e;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+    box-shadow: 0 5px #4a7c1d;
+}
+
+.game-over-screen button:active {
+    box-shadow: none;
+    transform: translateY(4px);
+}
+
+/* ANIMAÇÃO DO PULO */
+.jump {
+    animation: mario-jump 500ms ease-out;
+}
+
+/* KEYFRAMES */
+@keyframes pipe-animation {
+    from { right: -80px; }
+    to { right: 100%; }
+}
+
+@keyframes mario-jump {
+    0% { bottom: 60px; }
+    40% { bottom: 240px; }
+    50% { bottom: 240px; }
+    100% { bottom: 60px; }
+}
+
+@keyframes clouds-animation {
+    from { right: -500px; }
+    to { right: 100%; }
+}

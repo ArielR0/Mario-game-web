@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Super Mario Jump | by Ariel</title>
+</head>
+<body>
+    
+    <div class="game-board">
+        <div class="score">Pontos: 0</div>
+        
+        <img src="./images/clouds.png" class="clouds cloud-1">
+        <img src="./images/clouds.png" class="clouds cloud-2">
+        <img src="./images/clouds.png" class="clouds cloud-3">
+        
+        <img src="./images/pipe.png" class="pipe">
+        <img src="./images/mario.gif" class="mario">
+
+        <div class="floor"></div>
+
+        <div class="game-over-screen">
+            <h1>GAME OVER</h1>
+            <button onclick="restartGame()">REPLAY</button>
+        </div>
+   </div>
+
+    <script src="./js/script.js" defer></script>
+</body>
+</html>
